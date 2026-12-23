@@ -1,0 +1,319 @@
+{
+    "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+    "Name": "Sonora",
+    "Version": "0.1.0.0",
+    "Author": "Taimoor",
+    "Actions": [
+        {
+            "Name": "Play / Pause",
+            "UUID": "com.taimoor.sonora.play-pause",
+            "Icon": "imgs/actions/play-pause/icon",
+            "Tooltip": "Plays or pauses the current song.",
+            "PropertyInspectorPath": "ui/setup.html",
+            "Controllers": ["Keypad"],
+            "States": [
+                {
+                    "Image": "imgs/actions/play-pause/key",
+                    "TitleAlignment": "bottom"
+                }
+            ]
+        },
+        {
+            "Name": "Next",
+            "UUID": "com.taimoor.sonora.next",
+            "Icon": "imgs/actions/next/icon",
+            "Tooltip": "Skips to the next song.",
+            "PropertyInspectorPath": "ui/setup.html",
+            "Controllers": ["Keypad"],
+            "States": [
+                {
+                    "Image": "imgs/actions/next/key",
+                    "TitleAlignment": "bottom"
+                }
+            ]
+        },
+        {
+            "Name": "Previous",
+            "UUID": "com.taimoor.sonora.previous",
+            "Icon": "imgs/actions/previous/icon",
+            "Tooltip": "Goes back to the previous song.",
+            "PropertyInspectorPath": "ui/setup.html",
+            "Controllers": ["Keypad"],
+            "States": [
+                {
+                    "Image": "imgs/actions/previous/key",
+                    "TitleAlignment": "bottom"
+                }
+            ]
+        },
+        {
+            "Name": "Shuffle",
+            "UUID": "com.taimoor.sonora.shuffle",
+            "Icon": "imgs/actions/shuffle/icon",
+            "Tooltip": "Turns shuffle on or off.",
+            "PropertyInspectorPath": "ui/setup.html",
+            "Controllers": ["Keypad"],
+            "States": [
+                {
+                    "Image": "imgs/actions/shuffle/key",
+                    "TitleAlignment": "bottom"
+                }
+            ]
+        },
+        {
+            "Name": "Repeat",
+            "UUID": "com.taimoor.sonora.repeat",
+            "Icon": "imgs/actions/repeat/icon",
+            "Tooltip": "Repeats the queue, the current song, or neither.",
+            "PropertyInspectorPath": "ui/repeat.html",
+            "Controllers": ["Keypad"],
+            "States": [
+                {
+                    "Image": "imgs/actions/repeat/key",
+                    "TitleAlignment": "bottom"
+                }
+            ]
+        },
+        {
+            "Name": "Like",
+            "UUID": "com.taimoor.sonora.like",
+            "Icon": "imgs/actions/like/icon",
+            "Tooltip": "Likes or unlikes the current song.",
+            "PropertyInspectorPath": "ui/setup.html",
+            "Controllers": ["Keypad"],
+            "States": [
+                {
+                    "Image": "imgs/actions/like/key",
+                    "TitleAlignment": "bottom"
+                }
+            ]
+        },
+        {
+            "Name": "Volume Up",
+            "UUID": "com.taimoor.sonora.volume-up",
+            "Icon": "imgs/actions/volume-up/icon",
+            "Tooltip": "Raises the volume by an amount you choose.",
+            "PropertyInspectorPath": "ui/volume.html",
+            "Controllers": ["Keypad"],
+            "States": [
+                {
+                    "Image": "imgs/actions/volume-up/key",
+                    "TitleAlignment": "bottom"
+                }
+            ]
+        },
+        {
+            "Name": "Volume Down",
+            "UUID": "com.taimoor.sonora.volume-down",
+            "Icon": "imgs/actions/volume-down/icon",
+            "Tooltip": "Lowers the volume by an amount you choose.",
+            "PropertyInspectorPath": "ui/volume.html",
+            "Controllers": ["Keypad"],
+            "States": [
+                {
+                    "Image": "imgs/actions/volume-down/key",
+                    "TitleAlignment": "bottom"
+                }
+            ]
+        },
+        {
+            "Name": "Mute",
+            "UUID": "com.taimoor.sonora.mute",
+            "Icon": "imgs/actions/mute/icon",
+            "Tooltip": "Mutes or unmutes Sonora.",
+            "PropertyInspectorPath": "ui/setup.html",
+            "Controllers": ["Keypad"],
+            "States": [
+                {
+                    "Image": "imgs/actions/mute/key",
+                    "TitleAlignment": "bottom"
+                }
+            ]
+        },
+        {
+            "Name": "Album Art",
+            "UUID": "com.taimoor.sonora.album-art",
+            "Icon": "imgs/actions/album-art/icon",
+            "Tooltip": "Shows the current album art. Press to play or pause.",
+            "PropertyInspectorPath": "ui/setup.html",
+            "Controllers": ["Keypad"],
+            "States": [
+                {
+                    "Image": "imgs/actions/album-art/key",
+                    "TitleAlignment": "bottom"
+                }
+            ]
+        },
+        {
+            "Name": "Queue",
+            "UUID": "com.taimoor.sonora.queue",
+            "Icon": "imgs/actions/queue/icon",
+            "Tooltip": "Shows the current song and the next three in the queue.",
+            "PropertyInspectorPath": "ui/setup.html",
+            "Controllers": ["Keypad"],
+            "States": [
+                {
+                    "Image": "imgs/actions/queue/key",
+                    "TitleAlignment": "bottom"
+                }
+            ]
+        },
+        {
+            "Name": "Play Playlist",
+            "UUID": "com.taimoor.sonora.playlist",
+            "Icon": "imgs/actions/playlist/icon",
+            "Tooltip": "Plays a playlist you choose.",
+            "PropertyInspectorPath": "ui/playlist.html",
+            "Controllers": ["Keypad"],
+            "States": [
+                {
+                    "Image": "imgs/actions/playlist/key",
+                    "TitleAlignment": "bottom"
+                }
+            ]
+        },
+        {
+            "Name": "Add to",
+            "UUID": "com.taimoor.sonora.add-to",
+            "Icon": "imgs/actions/add-to/icon",
+            "Tooltip": "Adds the current song to a playlist you choose.",
+            "PropertyInspectorPath": "ui/add-to.html",
+            "Controllers": ["Keypad"],
+            "States": [
+                {
+                    "Image": "imgs/actions/add-to/key",
+                    "TitleAlignment": "bottom"
+                }
+            ]
+        },
+        {
+            "Name": "Lyrics",
+            "UUID": "com.taimoor.sonora.lyrics-dial",
+            "Icon": "imgs/actions/lyrics-dial/icon",
+            "Tooltip": "Shows the lyrics. Turn to scroll, press to play from there.",
+            "PropertyInspectorPath": "ui/setup.html",
+            "Controllers": ["Encoder"],
+            "Encoder": {
+                "Icon": "imgs/actions/lyrics-dial/dial",
+                "layout": "layouts/canvas.json",
+                "TriggerDescription": {
+                    "Rotate": "Scroll lyrics",
+                    "Push": "Play from line",
+                    "Touch": "Play from line"
+                }
+            },
+            "States": [
+                {
+                    "Image": "imgs/actions/lyrics-dial/key"
+                }
+            ]
+        },
+        {
+            "Name": "Queue",
+            "UUID": "com.taimoor.sonora.queue-dial",
+            "Icon": "imgs/actions/queue-dial/icon",
+            "Tooltip": "Shows the queue. Turn to select a song, press to skip to it.",
+            "PropertyInspectorPath": "ui/setup.html",
+            "Controllers": ["Encoder"],
+            "Encoder": {
+                "Icon": "imgs/actions/queue-dial/dial",
+                "layout": "layouts/canvas.json",
+                "TriggerDescription": {
+                    "Rotate": "Select song",
+                    "Push": "Play song",
+                    "Touch": "Play song"
+                }
+            },
+            "States": [
+                {
+                    "Image": "imgs/actions/queue-dial/key"
+                }
+            ]
+        },
+        {
+            "Name": "Playback",
+            "UUID": "com.taimoor.sonora.playback-dial",
+            "Icon": "imgs/actions/playback-dial/icon",
+            "Tooltip": "Shows the current song. Choose what turning, pressing and touching do.",
+            "PropertyInspectorPath": "ui/playback-dial.html",
+            "Controllers": ["Encoder"],
+            "Encoder": {
+                "Icon": "imgs/actions/playback-dial/dial",
+                "layout": "layouts/canvas.json",
+                "TriggerDescription": {
+                    "Rotate": "Seek",
+                    "Push": "Play / pause",
+                    "Touch": "Play / pause"
+                }
+            },
+            "States": [
+                {
+                    "Image": "imgs/actions/playback-dial/key"
+                }
+            ]
+        },
+        {
+            "Name": "Playlist",
+            "UUID": "com.taimoor.sonora.playlist-dial",
+            "Icon": "imgs/actions/playlist-dial/icon",
+            "Tooltip": "Turn to select a playlist, press to play it.",
+            "PropertyInspectorPath": "ui/setup.html",
+            "Controllers": ["Encoder"],
+            "Encoder": {
+                "Icon": "imgs/actions/playlist-dial/dial",
+                "layout": "layouts/canvas.json",
+                "TriggerDescription": {
+                    "Rotate": "Select playlist",
+                    "Push": "Play playlist",
+                    "Touch": "Play playlist"
+                }
+            },
+            "States": [
+                {
+                    "Image": "imgs/actions/playlist-dial/key"
+                }
+            ]
+        },
+        {
+            "Name": "Volume",
+            "UUID": "com.taimoor.sonora.volume-dial",
+            "Icon": "imgs/actions/volume-dial/icon",
+            "Tooltip": "Turn to change the volume, press to mute.",
+            "PropertyInspectorPath": "ui/volume.html",
+            "Controllers": ["Encoder"],
+            "Encoder": {
+                "Icon": "imgs/actions/volume-dial/dial",
+                "layout": "layouts/canvas.json",
+                "TriggerDescription": {
+                    "Rotate": "Change volume",
+                    "Push": "Mute / unmute",
+                    "Touch": "Mute / unmute"
+                }
+            },
+            "States": [
+                {
+                    "Image": "imgs/actions/volume-dial/key"
+                }
+            ]
+        }
+    ],
+    "Category": "Sonora",
+    "CategoryIcon": "imgs/plugin/category-icon",
+    "CodePath": "bin/plugin.js",
+    "Description": "Control Sonora from your Stream Deck: playback, volume, album art, lyrics, queue and playlists.",
+    "Icon": "imgs/plugin/plugin-icon",
+    "SDKVersion": 3,
+    "Software": {
+        "MinimumVersion": "7.1"
+    },
+    "OS": [
+        {
+            "Platform": "windows",
+            "MinimumVersion": "10"
+        }
+    ],
+    "Nodejs": {
+        "Version": "24"
+    },
+    "UUID": "com.taimoor.sonora"
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <title>Add to Settings</title>
+        <meta charset="utf-8" />
+        <script src="sdpi-components.js"></script>
+        <script src="setup.js" defer></script>
+    </head>
+
+    <body>
+        <sdpi-item label="Add to">
+            <sdpi-select
+                setting="playlist"
+                label-setting="name"
+                datasource="getPlaylists"
+                loading="Loading playlists..."
+                placeholder="Select a playlist"
+                show-refresh
+            ></sdpi-select>
+        </sdpi-item>
+    </body>
+</html>
