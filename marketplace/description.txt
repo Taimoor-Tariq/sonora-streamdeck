@@ -1,0 +1,33 @@
+Control the Sonora music app from your Stream Deck. Play, pause and skip songs, change the volume, see album art and the queue, start playlists and like songs. On Stream Deck +, use the dials to follow lyrics, seek and browse your queue and playlists.
+
+KEYS
+• Play / Pause, Next, Previous, Shuffle, Repeat and Like
+• Volume Up, Volume Down and Mute
+• Album Art: shows the cover, press to play or pause
+• Queue: shows the current song and the next three
+• Play Playlist: plays a playlist you choose
+• Add to: adds the current song to a playlist you own
+
+DIALS FOR STREAM DECK +
+• Lyrics: turn to scroll, press to play from a line
+• Queue: turn to pick a song, press to play it
+• Playback: choose what turn, press and touch do
+• Playlist: turn to browse, press to play
+• Volume: turn to adjust, press to mute
+
+Keys and dials update live when something changes in Sonora.
+
+SETUP
+1. Install and open Sonora.
+2. Drag Sonora actions onto your keys and dials.
+3. If a key says "Set up", select it and locate sonora.exe in its settings. This is only needed when the plugin can't find Sonora by itself.
+
+REQUIREMENTS
+• Windows 10 or later
+• Stream Deck 7.1 or later
+• The Sonora app, open while you use the plugin
+• Stream Deck + for the dials
+
+Lyrics depend on the song. Those without timestamps can be scrolled, but don't follow the music.
+
+AI tools were used to help make this plugin and images.
