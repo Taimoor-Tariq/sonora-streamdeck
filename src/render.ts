@@ -1,4 +1,5 @@
 import { icons, type IconName } from './icons';
+import { providerInfo } from './providers';
 
 /** Keys are drawn at 144x144, the size of a high-resolution key. */
 const SIZE = 144;
@@ -36,6 +37,22 @@ export function drawIcon(
     // every SVG renderer.
     const body = icons[name].replaceAll('currentColor', color);
     return `<g transform="translate(${x} ${y}) scale(${size / 24})" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${body}</g>`;
+}
+
+/** Draws the logo of a provider, or a plug for one without a logo. */
+export function drawLogo(
+    slug: string,
+    size: number,
+    centerX: number,
+    centerY: number,
+    color?: string,
+): string {
+    const info = providerInfo(slug);
+    const fill = color ?? info.color;
+    if (!info.logo) return drawIcon('provider', fill, size, centerY, centerX);
+    const x = centerX - size / 2;
+    const y = centerY - size / 2;
+    return `<path transform="translate(${x} ${y}) scale(${size / 24})" fill="${fill}" d="${info.logo}"/>`;
 }
 
 export function drawText(
@@ -183,16 +200,50 @@ export function queueKey(
 }
 
 /** A playlist name under a small icon. */
-export function playlistKey(
+/** A provider, with a checkmark while it is in use. */
+export function providerKey(
+    slug: string,
+    state: 'idle' | 'current' | 'switching' | 'disabled',
+): string {
+    const isDimmed = state === 'switching' || state === 'disabled';
+    const dimmed = state === 'disabled' ? colors.disabled : colors.muted;
+    const size = 22;
+    const name =
+        state === 'switching' ? 'Switching...' : providerInfo(slug).name;
+    const lines = wrap(name, size, SIZE - 14, 2);
+    const first = lines.length > 1 ? 103 : 116;
+    const color = state === 'current' ? colors.accent : colors.text;
+    return toImage(
+        drawLogo(slug, 56, SIZE / 2, 48, isDimmed ? dimmed : undefined) +
+            (state === 'current'
+                ? drawIcon('check', colors.accent, 24, 22, SIZE - 22)
+                : '') +
+            lines
+                .map((line, index) =>
+                    drawText(
+                        line,
+                        SIZE / 2,
+                        first + index * 25,
+                        size,
+                        isDimmed ? dimmed : color,
+                        'text-anchor="middle" font-weight="600"',
+                    ),
+                )
+                .join(''),
+    );
+}
+
+export function nameKey(
     icon: IconName,
     name: string,
-    enabled: boolean,
+    iconColor: string,
+    textColor: string,
 ): string {
     const size = 22;
     const lines = wrap(name, size, SIZE - 14, 3);
     const first = 100 - (lines.length - 1) * 13;
     return toImage(
-        drawIcon(icon, enabled ? colors.accent : colors.disabled, 36, 30) +
+        drawIcon(icon, iconColor, 36, 30) +
             lines
                 .map((line, index) =>
                     drawText(
@@ -200,7 +251,7 @@ export function playlistKey(
                         SIZE / 2,
                         first + index * 26,
                         size,
-                        enabled ? colors.text : colors.disabled,
+                        textColor,
                         'text-anchor="middle" font-weight="600"',
                     ),
                 )

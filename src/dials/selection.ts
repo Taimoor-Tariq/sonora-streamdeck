@@ -10,10 +10,15 @@ export class Selection {
     /** @param onExpire Runs when a selection is forgotten. */
     constructor(private readonly onExpire?: () => void) {}
 
-    /** Moves the selection, starting at `from`, within a list. */
-    move(ticks: number, from: number, length: number): void {
+    /**
+     * Moves the selection, starting at `from`, within a list. At either end it
+     * stops, or goes around if the list `wraps`.
+     */
+    move(ticks: number, from: number, length: number, wraps = false): void {
         const index = (this.index ?? from) + ticks;
-        this.index = Math.max(0, Math.min(length - 1, index));
+        this.index = wraps
+            ? ((index % length) + length) % length
+            : Math.max(0, Math.min(length - 1, index));
         clearTimeout(this.#timer);
         if (!this.onExpire) return;
         this.#timer = setTimeout(() => {

@@ -7,12 +7,14 @@ KEYS
 • Queue: shows the current song and the next three
 • Play Playlist: plays a playlist you choose
 • Add to: adds the current song to a playlist you own
+• Switch Provider: uses a provider you choose
 
 DIALS FOR STREAM DECK +
 • Lyrics: turn to scroll, press to play from a line
 • Queue: turn to pick a song, press to play it
 • Playback: choose what turn, press and touch do
 • Playlist: turn to browse, press to play
+• Provider: turn to browse, press to switch
 • Volume: turn to adjust, press to mute
 
 Keys and dials update live when something changes in Sonora.
@@ -20,7 +22,7 @@ Keys and dials update live when something changes in Sonora.
 SETUP
 1. Install and open Sonora.
 2. Drag Sonora actions onto your keys and dials.
-3. If a key says "Set up", select it and locate sonora.exe in its settings. This is only needed when the plugin can't find Sonora by itself.
+3. If a key says "Set up", locate sonora.exe in its settings.
 
 REQUIREMENTS
 • Windows 10 or later

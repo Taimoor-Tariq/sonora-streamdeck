@@ -44,6 +44,9 @@ export type Lyrics = {
     lines: { start_ms: number | null; text: string }[];
 };
 
+/** A provider that the user has an account for. */
+export type Provider = { slug: string; isCurrent: boolean };
+
 export type Playlist = { id: string; name: string; owned: boolean };
 
 const RECONNECT_DELAY = 3000;
@@ -58,6 +61,8 @@ type SonoraEvents = {
     change: [];
     /** Roughly every second while a song plays, and after a seek. */
     position: [];
+    /** The user's providers, or which one is current, changed. */
+    providers: [];
 };
 
 /** Talks to the Sonora app through its command line. */
@@ -77,6 +82,13 @@ class Sonora extends EventEmitter<SonoraEvents> {
     /** The latest playback state, or undefined while no song is loaded. */
     state: PlayerState | undefined;
 
+    /** The providers that can be switched to, as far as known. */
+    providers: Provider[] = [];
+
+    /** The provider that is being switched to. */
+    switchingTo: string | undefined;
+
+    #loadingProviders: Promise<void> | undefined;
     #watcher: ChildProcess | undefined;
     #reconnect: NodeJS.Timeout | undefined;
     /** Identifies the last state, leaving out the position. */
@@ -210,6 +222,60 @@ class Sonora extends EventEmitter<SonoraEvents> {
     /** The provider whose playlists are listed. */
     async provider(): Promise<string> {
         return JSON.parse(await this.run('provider', '--json')) as string;
+    }
+
+    /** The provider in use, or undefined when that isn't known. */
+    get currentProvider(): string | undefined {
+        return this.providers.find(({ isCurrent }) => isCurrent)?.slug;
+    }
+
+    /** Looks up the user's providers. Calls at the same time share one. */
+    loadProviders(): Promise<void> {
+        this.#loadingProviders ??= this.#fetchProviders().finally(() => {
+            this.#loadingProviders = undefined;
+        });
+        return this.#loadingProviders;
+    }
+
+    async #fetchProviders(): Promise<void> {
+        const output = await this.run('providers', '--json');
+        const all = JSON.parse(output) as {
+            slug: string;
+            stored: boolean;
+            current: boolean;
+        }[];
+        this.#setProviders(
+            all
+                .filter(({ stored, current }) => stored || current)
+                .map(({ slug, current }) => ({ slug, isCurrent: current })),
+        );
+    }
+
+    #setProviders(providers: Provider[]): void {
+        if (JSON.stringify(providers) === JSON.stringify(this.providers)) {
+            return;
+        }
+        this.providers = providers;
+        this.emit('providers');
+        this.emit('change');
+    }
+
+    /** Switches to a provider, which takes until Sonora has signed in. */
+    async switchProvider(slug: string): Promise<void> {
+        if (this.switchingTo) throw new Error('Already switching provider');
+        this.switchingTo = slug;
+        this.emit('change');
+        try {
+            await this.run('provider', slug);
+        } finally {
+            // One that was already running may have missed the switch.
+            await this.#loadingProviders?.catch(() => {});
+            await this.loadProviders().catch((error) =>
+                logger.warn('Could not load the providers', error),
+            );
+            this.switchingTo = undefined;
+            this.emit('change');
+        }
     }
 
     async lyrics(): Promise<Lyrics> {

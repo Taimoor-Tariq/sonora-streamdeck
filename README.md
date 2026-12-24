@@ -36,21 +36,22 @@ The plugin talks to Sonora through its command line, `sonora.exe`. It looks for 
 
 ## Keys
 
-| Key               | What it does                                                                        |
-| ----------------- | ----------------------------------------------------------------------------------- |
-| **Play / Pause**  | Plays or pauses.                                                                    |
-| **Next**          | Skips to the next song.                                                             |
-| **Previous**      | Restarts the song, or goes to the previous one during its first seconds.            |
-| **Shuffle**       | Turns shuffle on or off. Green while on.                                            |
-| **Repeat**        | Goes through off, repeat all and repeat one, or turns just one of those on and off. |
-| **Like**          | Likes or unlikes the current song.                                                  |
-| **Volume Up**     | Raises the volume by an amount you choose.                                          |
-| **Volume Down**   | Lowers the volume by an amount you choose.                                          |
-| **Mute**          | Mutes or unmutes, and shows the volume.                                             |
-| **Album Art**     | Shows the album art. Press to play or pause.                                        |
-| **Queue**         | Lists the current song and the next three.                                          |
-| **Play Playlist** | Plays a playlist you choose.                                                        |
-| **Add to**        | Adds the current song to a playlist you choose, out of the ones you own.            |
+| Key                 | What it does                                                                                                   |
+| ------------------- | -------------------------------------------------------------------------------------------------------------- |
+| **Play / Pause**    | Plays or pauses.                                                                                               |
+| **Next**            | Skips to the next song.                                                                                        |
+| **Previous**        | Restarts the song, or goes to the previous one during its first seconds.                                       |
+| **Shuffle**         | Turns shuffle on or off. Green while on.                                                                       |
+| **Repeat**          | Goes through off, repeat all and repeat one, or turns just one of those on and off.                            |
+| **Like**            | Likes or unlikes the current song.                                                                             |
+| **Volume Up**       | Raises the volume by an amount you choose.                                                                     |
+| **Volume Down**     | Lowers the volume by an amount you choose.                                                                     |
+| **Mute**            | Mutes or unmutes, and shows the volume.                                                                        |
+| **Album Art**       | Shows the album art. Press to play or pause.                                                                   |
+| **Queue**           | Lists the current song and the next three.                                                                     |
+| **Play Playlist**   | Plays a playlist you choose.                                                                                   |
+| **Add to**          | Adds the current song to a playlist you choose, out of the ones you own.                                       |
+| **Switch Provider** | Switches to a music provider you choose, such as Spotify or YouTube Music. Has a checkmark while it is in use. |
 
 ## Dials
 
@@ -62,9 +63,16 @@ Touching the screen does the same as pressing the dial, except for Playback, whe
 | **Queue**    | Selects a song, upcoming or already played. | Skips to that song. Plays or pauses if it is the current one. |
 | **Playback** | Seeks, changes the volume, or changes song. | Plays or pauses, likes, or mutes.                             |
 | **Playlist** | Selects a playlist.                         | Plays that playlist.                                          |
+| **Provider** | Selects one of your providers.              | Switches to that provider.                                    |
 | **Volume**   | Changes the volume by an amount you choose. | Mutes or unmutes.                                             |
 
 Some lyrics come without timestamps. Those can be scrolled, but don't follow the song or play from a line.
+
+## Providers
+
+**Switch Provider** and **Provider** offer the providers you have connected in Sonora. Connect more in Sonora's settings.
+
+Switching stops the current song and closes its queue, because Sonora signs in to the other provider.
 
 ## Troubleshooting
 
@@ -105,7 +113,7 @@ npm run link
 
 ## Credits
 
-Most icons are from [Lucide](https://lucide.dev) (ISC license). The settings panels use [sdpi-components](https://sdpi-components.dev).
+Most icons are from [Lucide](https://lucide.dev) (ISC license). Provider logos are from [Simple Icons](https://simpleicons.org) (CC0) and remain trademarks of their owners. The settings panels use [sdpi-components](https://sdpi-components.dev).
 
 ## License
 

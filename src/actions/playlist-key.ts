@@ -1,7 +1,7 @@
 import streamDeck, { type SendToPluginEvent } from '@elgato/streamdeck';
 import type { JsonValue } from '@elgato/utils';
 import type { IconName } from '../icons';
-import { colors, iconKey, playlistKey } from '../render';
+import { colors, iconKey, nameKey } from '../render';
 import { type Playlist, sonora } from '../sonora';
 import { SonoraKey } from './sonora-key';
 
@@ -31,7 +31,9 @@ export abstract class PlaylistKey extends SonoraKey<PlaylistSettings> {
 
     protected override render({ playlist, name }: PlaylistSettings): string {
         if (playlist && name) {
-            return playlistKey(this.icon, name, sonora.isRunning);
+            return sonora.isRunning
+                ? nameKey(this.icon, name, colors.accent, colors.text)
+                : nameKey(this.icon, name, colors.disabled, colors.disabled);
         }
         return iconKey(this.icon, {
             color: sonora.isRunning ? colors.text : colors.disabled,
@@ -91,6 +93,6 @@ export abstract class PlaylistKey extends SonoraKey<PlaylistSettings> {
 }
 
 /** A dropdown entry that can't be selected. */
-function message(label: string) {
+export function message(label: string) {
     return { value: '', label, disabled: true };
 }

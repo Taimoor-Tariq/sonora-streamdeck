@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <title>Switch Provider Settings</title>
+        <meta charset="utf-8" />
+        <script src="sdpi-components.js"></script>
+        <script src="setup.js" defer></script>
+    </head>
+
+    <body>
+        <sdpi-item label="Switch to">
+            <sdpi-select
+                setting="provider"
+                datasource="getProviders"
+                loading="Loading providers..."
+                placeholder="Select a provider"
+                show-refresh
+            ></sdpi-select>
+        </sdpi-item>
+    </body>
+</html>

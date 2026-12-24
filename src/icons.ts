@@ -32,6 +32,9 @@ export const icons = {
     queue: '<path d="M21 15V6M12 12H3M16 6H3M12 18H3"/><circle cx="18.5" cy="15.5" r="2.5"/>',
     addTo: '<path d="M11 12H3M16 6H3M16 18H3M18 9v6M21 12h-6"/>',
     lyrics: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/>',
+    provider:
+        '<path d="M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z"/>',
+    check: '<path d="M20 6L9 17l-5-5"/>',
     playlist:
         '<path d="M3 5h16M3 12h7M3 19h7"/><path d="M15 11l6 4.5-6 4.5z" fill="currentColor"/>',
 };

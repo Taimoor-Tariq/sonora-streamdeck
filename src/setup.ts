@@ -1,9 +1,11 @@
 import streamDeck from '@elgato/streamdeck';
-import { sonora } from './sonora';
+import { type Provider, sonora } from './sonora';
 
 type GlobalSettings = {
     /** The `sonora.exe` that the user located, set by ui/setup.js. */
     cliPath?: string;
+    /** The user's providers, to know them while Sonora is closed. */
+    providers?: Provider[];
 };
 
 /** The event name shared with ui/setup.js. */
@@ -22,15 +24,21 @@ export async function setUp(): Promise<void> {
             payload.event === SETUP;
         if (isRequest) sendStatus();
     });
+    let settings: GlobalSettings = {};
     streamDeck.settings.onDidReceiveGlobalSettings<GlobalSettings>((ev) => {
+        settings = ev.settings;
         sonora.chooseExecutable(ev.settings.cliPath);
         sendStatus();
     });
     sonora.on('change', sendStatus);
 
-    const { cliPath } =
-        await streamDeck.settings.getGlobalSettings<GlobalSettings>();
-    sonora.chooseExecutable(cliPath);
+    settings = await streamDeck.settings.getGlobalSettings<GlobalSettings>();
+    sonora.providers = settings.providers ?? [];
+    sonora.on('providers', () => {
+        settings = { ...settings, providers: sonora.providers };
+        void streamDeck.settings.setGlobalSettings(settings);
+    });
+    sonora.chooseExecutable(settings.cliPath);
 }
 
 /** Tells the open settings panel, if any, about the CLI and the app. */

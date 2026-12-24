@@ -19,7 +19,10 @@ export class PlaylistDial extends SonoraDial {
             this.#loadedAt = 0;
             return;
         }
-        if (isFresh && this.#playlists.length) return;
+        const { currentProvider } = sonora;
+        const isSwitched =
+            !!currentProvider && currentProvider !== this.#provider;
+        if (isFresh && !isSwitched && this.#playlists.length) return;
 
         const selected = this.#playlists[this.#selected]?.id;
         [this.#provider, this.#playlists] = await Promise.all([

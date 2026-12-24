@@ -1,5 +1,13 @@
 import type { IconName } from '../icons';
-import { colors, drawIcon, drawText, toImage, truncate, wrap } from '../render';
+import {
+    colors,
+    drawIcon,
+    drawLogo,
+    drawText,
+    toImage,
+    truncate,
+    wrap,
+} from '../render';
 import { formatTime } from '../sonora';
 
 /** The part of the touchscreen above one dial. */
@@ -114,8 +122,13 @@ export function listStrip(options: {
     playing: number;
     /** Whether the list starts over after the last item. */
     wraps?: boolean;
+    /** The slugs of the items, to show their logos when they are providers. */
+    providers?: string[];
+    /** The icon beside the item that is playing. */
+    mark?: IconName;
 }): string {
     const { icon, heading, items, selected, playing, wraps } = options;
+    const { mark = 'volume', providers } = options;
     let body =
         drawIcon(icon, colors.muted, 16, 15, MARGIN + 7) +
         drawText(heading, MARGIN + 22, 20, 14, colors.muted, BOLD) +
@@ -137,9 +150,20 @@ export function listStrip(options: {
             ? colors.accent
             : [colors.text, colors.muted, FAINT][row];
         const y = 48 + row * 24;
-        if (row === 0) body += drawIcon('play', color, 15, y - 6, MARGIN + 6);
+        if (providers) {
+            const opacity = [1, 0.7, 0.4][row];
+            const logo = drawLogo(
+                providers[index],
+                row === 0 ? 17 : 14,
+                MARGIN + 7,
+                y - 5,
+            );
+            body += `<g opacity="${opacity}">${logo}</g>`;
+        } else if (row === 0) {
+            body += drawIcon('play', color, 15, y - 6, MARGIN + 6);
+        }
         if (isPlaying) {
-            body += drawIcon('volume', color, 16, y - 5, WIDTH - MARGIN - 8);
+            body += drawIcon(mark, color, 16, y - 5, WIDTH - MARGIN - 8);
         }
         body += drawText(
             truncate(items[index], size, INNER - (isPlaying ? 42 : 22)),

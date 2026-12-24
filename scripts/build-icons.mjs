@@ -20,10 +20,12 @@ const actions = {
     queue: 'queue',
     playlist: 'playlist',
     'add-to': 'addTo',
+    provider: 'provider',
     'lyrics-dial': 'lyrics',
     'queue-dial': 'queue',
     'playback-dial': 'play',
     'playlist-dial': 'playlist',
+    'provider-dial': 'provider',
     'volume-dial': 'volume',
 };
 
